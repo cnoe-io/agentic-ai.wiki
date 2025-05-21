@@ -8,7 +8,7 @@ We’re thrilled to announce the **v1.0 release of Jarvis**, the **CNOE Communit
 
 - 🤖 **JARVIS**: A modular, community-driven **Multi-Agent System (MAS)**
 - 🛠️ **Distributed DevOps Agents** that collaborate intelligently across your stack
-- 🔗 **Multi-protocol support**: [MCP](https://modelcontextprotocol.io/), [AGNTCY ACP](https://agntcy.org/), and [A2A](https://github.com/google/A2A/tree/main)
+- 🔗 **Multi-protocol support**: [MCP](https://modelcontextprotocol.io/), [AGNTCY](https://agntcy.org/), and [A2A](https://github.com/google/A2A/tree/main)
 - ⚙️ A **robust foundation** for building, running, and scaling intelligent, autonomous platform agents
 
 > Built by the community, for the community — where **AI meets Engineering Automation**.
@@ -20,7 +20,7 @@ We’re thrilled to announce the **v1.0 release of Jarvis**, the **CNOE Communit
 Jarvis agents are modular and interoperable via open agentic protocols:
 
 - 🧭 [**MCP**](https://modelcontextprotocol.io/)
-- 🤝 [**AGNTCY ACP**](https://agntcy.org/)
+- 🤝 [**AGNTCY**](https://agntcy.org/)
 - 🔁 [**A2A**](https://github.com/google/A2A/tree/main)
 
 ---
@@ -29,7 +29,7 @@ Jarvis agents are modular and interoperable via open agentic protocols:
 
 Bring AI workflows directly into your **Backstage developer portal**:
 
-- ⚡ Real-time task routing using AGNTCY ACP and A2A
+- ⚡ Real-time task routing using AGNTCY and A2A
 - 🧠 Chat Assistant UX designed for intuitive developer experience
 - 🧩 Dynamic UI elements based on LLM structured output.
 
