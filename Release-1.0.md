@@ -9,9 +9,10 @@ We’re thrilled to announce the **v1.0 release of Jarvis**, the **CNOE Communit
 - 🤖 **JARVIS**: A modular, community-driven **Multi-Agent System (MAS)**
 - 🛠️ **Distributed DevOps Agents** that collaborate intelligently across your stack
 - 🔗 **Multi-protocol support**: [MCP](https://modelcontextprotocol.io/), [AGNTCY](https://agntcy.org/), and [A2A](https://github.com/google/A2A/tree/main)
-- ⚙️ A **robust foundation** for building, running, and scaling intelligent, autonomous platform agents
+- 🦜 Uses [LangGraph](https://www.langchain.com/langgraph) as core workflow engine to build the  agents
+- 💪 A **robust foundation** for building, running, and scaling intelligent, autonomous platform agents
 
-> Built by the community, for the community — where **AI meets Engineering Automation**.
+> Built by the community, for the community — where **AI meets Platform Engineering Automation**.
 
 ---
 
