@@ -2,6 +2,6 @@
 
 ## CNOE Agentic AI Release Notes
 
-- [Release 1.0](release-1-0)
+- [Release 1.0](https://github.com/cnoe-io/agentic-ai/wiki/Release-1.0)
 
 
