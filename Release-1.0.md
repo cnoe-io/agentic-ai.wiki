@@ -21,7 +21,7 @@ We’re thrilled to announce the **v1.0 release of Jarvis**, the **CNOE Communit
 Jarvis agents are modular and interoperable via open agentic protocols:
 
 - 🧭 [**MCP**](https://modelcontextprotocol.io/)
-- 🤝 [**AGNTCY**](https://agntcy.org/)
+- 🤝 [**ACP from AGNTCY Collective**](https://agntcy.org/)
 - 🔁 [**A2A**](https://github.com/google/A2A/tree/main)
 
 ---
