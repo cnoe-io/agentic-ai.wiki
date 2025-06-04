@@ -34,6 +34,8 @@ Bring AI workflows directly into your **Backstage developer portal**:
 - 🧠 Chat Assistant UX designed for intuitive developer experience
 - 🧩 Dynamic UI elements based on LLM structured output.
 
+[Forked Repo (Pending Community Review) ]: https://github.com/cisco-eti/community-plugins/tree/plugin-agent-forge/workspaces/agent-forge
+
 ---
 
 ## 🧩 Explore the Repos
@@ -42,10 +44,11 @@ Bring AI workflows directly into your **Backstage developer portal**:
 - [**Jarvis Mult-Agent System**](https://github.com/cnoe-io/multi-agent-jarvis)
 
 ### 🛠️ Domain-Specific Agents  
-- [Agent ArgoCD](https://github.com/cnoe-io/agent-argocd)  
-- [Agent Backstage](https://github.com/cnoe-io/agent-backstage)  
-- [Agent Atlassian (Jira/Confluence)](https://github.com/cnoe-io/agent-atlassian)  
-- [Agent PagerDuty](https://github.com/cnoe-io/agent-pagerduty)  
+- [Agent ArgoCD](https://github.com/cnoe-io/agent-argocd)
+- [Agent Atlassian (Jira/Confluence)](https://github.com/cnoe-io/agent-atlassian)
+- [Agent Backstage](https://github.com/cnoe-io/agent-backstage)
+- [Agent GitHub](https://github.com/cnoe-io/agent-github)
+- [Agent PagerDuty](https://github.com/cnoe-io/agent-pagerduty)
 - [Agent Slack](https://github.com/cnoe-io/agent-slack)
 
 ### 🧪 Starter Templates & Utilities  
