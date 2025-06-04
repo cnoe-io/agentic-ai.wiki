@@ -57,9 +57,9 @@ Replace the agent-specific variables at the top; the LLM section is the same for
 #### Atlassian Agent (`atlassian.env`)
 
 ```env
-ATLASSIAN_API_TOKEN=
+ATLASSIAN_TOKEN =
 ATLASSIAN_EMAIL=
-ATLASSIAN_SITE_URL=
+ATLASSIAN_API_URL=
 
 # (Don't forget to add LLM Provider section as above)
 ```
