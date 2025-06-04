@@ -1,4 +1,4 @@
-# 🚀 Getting Started with CNOE OSS Agents (Docker)
+# 🚀 Getting Started with CNOE OSS Agents
 
 You can run any CNOE OSS Agent with a single `docker run` command, or use the `docker-compose.yml` below to launch multiple agents at once.
 Each agent needs its own `.env` file with the required configuration.
@@ -8,14 +8,18 @@ Each agent needs its own `.env` file with the required configuration.
 ## 1. Prepare Your Environment Files
 
 **For each agent, create a corresponding `.env` file.**
-Sample `.env` content for each agent is below.
+Sample `.env` templates for all three major LLM providers are shown below.
+Pick the section for **AWS Bedrock**, **Azure OpenAI**, or **OpenAI** and fill in your credentials.
+
+> 💡 **For a detailed and up-to-date list of additional LLM providers and their config options, check:**
+> [https://github.com/cnoe-io/cnoe-agent-utils](https://github.com/cnoe-io/cnoe-agent-utils)
 
 ---
 
-### `argocd.env`
+### Example `.env` for ArgoCD Agent (Choose ONE LLM Provider section)
 
 ```env
-LLM_PROVIDER=aws-bedrock
+# Common agent configuration
 AGENT_NAME=ArgoCD
 
 ARGOCD_TOKEN=
@@ -25,125 +29,98 @@ ARGOCD_VERIFY_SSL=true
 A2A_HOST=localhost
 A2A_PORT=8000
 
-AWS_ACCESS_KEY_ID=
-AWS_SECRET_ACCESS_KEY=
-AWS_REGION=
-AWS_BEDROCK_MODEL_ID="us.amazon.nova-pro-v1:0"
-AWS_BEDROCK_PROVIDER="amazon"
+########### LLM PROVIDER SELECTION ############
+
+# --- Use AWS Bedrock ---
+# LLM_PROVIDER=aws-bedrock
+# AWS_ACCESS_KEY_ID=
+# AWS_SECRET_ACCESS_KEY=
+# AWS_REGION=
+# AWS_BEDROCK_MODEL_ID="us.amazon.nova-pro-v1:0"
+# AWS_BEDROCK_PROVIDER="amazon"
+
+# --- OR Use Azure OpenAI ---
+# LLM_PROVIDER=azure-openai
+# AZURE_OPENAI_API_KEY=
+# AZURE_OPENAI_ENDPOINT=
+# AZURE_OPENAI_DEPLOYMENT=
+# AZURE_OPENAI_API_VERSION=
+
+# --- OR Use OpenAI ---
+# LLM_PROVIDER=openai
+# OPENAI_API_KEY=
+# OPENAI_ENDPOINT=https://api.openai.com/v1
+# OPENAI_MODEL_NAME=gpt-4o
 ```
 
 ---
 
-### `atlassian.env`
+### Sample `.env` files for other agents
+
+Replace the agent-specific variables at the top; the LLM section is the same for all agents.
+
+#### Atlassian Agent (`atlassian.env`)
 
 ```env
-LLM_PROVIDER=aws-bedrock
 AGENT_NAME=Atlassian
-
 ATLASSIAN_API_TOKEN=
 ATLASSIAN_EMAIL=
 ATLASSIAN_SITE_URL=
-
 A2A_HOST=localhost
 A2A_PORT=8000
-
-AWS_ACCESS_KEY_ID=
-AWS_SECRET_ACCESS_KEY=
-AWS_REGION=
-AWS_BEDROCK_MODEL_ID="us.amazon.nova-pro-v1:0"
-AWS_BEDROCK_PROVIDER="amazon"
+# (LLM Provider section as above)
 ```
 
----
-
-### `backstage.env`
+#### Backstage Agent (`backstage.env`)
 
 ```env
-LLM_PROVIDER=aws-bedrock
 AGENT_NAME=Backstage
-
 BACKSTAGE_BASE_URL=
 BACKSTAGE_AUTH_TOKEN=
-
 A2A_HOST=localhost
 A2A_PORT=8000
-
-AWS_ACCESS_KEY_ID=
-AWS_SECRET_ACCESS_KEY=
-AWS_REGION=
-AWS_BEDROCK_MODEL_ID="us.amazon.nova-pro-v1:0"
-AWS_BEDROCK_PROVIDER="amazon"
+# (LLM Provider section as above)
 ```
 
----
-
-### `github.env`
+#### GitHub Agent (`github.env`)
 
 ```env
-LLM_PROVIDER=aws-bedrock
 AGENT_NAME=GitHub
-
 GITHUB_TOKEN=
 GITHUB_ORG=
-
 A2A_HOST=localhost
 A2A_PORT=8000
-
-AWS_ACCESS_KEY_ID=
-AWS_SECRET_ACCESS_KEY=
-AWS_REGION=
-AWS_BEDROCK_MODEL_ID="us.amazon.nova-pro-v1:0"
-AWS_BEDROCK_PROVIDER="amazon"
+# (LLM Provider section as above)
 ```
 
----
-
-### `pagerduty.env`
+#### PagerDuty Agent (`pagerduty.env`)
 
 ```env
-LLM_PROVIDER=aws-bedrock
 AGENT_NAME=PagerDuty
-
 PAGERDUTY_API_KEY=
 PAGERDUTY_DEFAULT_USER_EMAIL=
-
 A2A_HOST=localhost
 A2A_PORT=8000
-
-AWS_ACCESS_KEY_ID=
-AWS_SECRET_ACCESS_KEY=
-AWS_REGION=
-AWS_BEDROCK_MODEL_ID="us.amazon.nova-pro-v1:0"
-AWS_BEDROCK_PROVIDER="amazon"
+# (LLM Provider section as above)
 ```
 
----
-
-### `slack.env`
+#### Slack Agent (`slack.env`)
 
 ```env
-LLM_PROVIDER=aws-bedrock
 AGENT_NAME=Slack
-
 SLACK_BOT_TOKEN=
 SLACK_APP_TOKEN=
 SLACK_SIGNING_SECRET=
-
 A2A_HOST=localhost
 A2A_PORT=8000
-
-AWS_ACCESS_KEY_ID=
-AWS_SECRET_ACCESS_KEY=
-AWS_REGION=
-AWS_BEDROCK_MODEL_ID="us.amazon.nova-pro-v1:0"
-AWS_BEDROCK_PROVIDER="amazon"
+# (LLM Provider section as above)
 ```
 
 ---
 
 ## 2. Docker Compose Configuration
 
-Save this as `docker-compose.yml` in your working directory:
+Save this as `docker-compose.yml`:
 
 ```yaml
 version: '3.8'
@@ -232,5 +209,10 @@ Replace the image and env file for other agents.
 * [[Agent GitHub](https://github.com/cnoe-io/agent-github)](https://github.com/cnoe-io/agent-github)
 * [[Agent PagerDuty](https://github.com/cnoe-io/agent-pagerduty)](https://github.com/cnoe-io/agent-pagerduty)
 * [[Agent Slack](https://github.com/cnoe-io/agent-slack)](https://github.com/cnoe-io/agent-slack)
+
+---
+
+> 💡 **Find the latest provider support matrix and environment variable examples at:**
+> [https://github.com/cnoe-io/cnoe-agent-utils](https://github.com/cnoe-io/cnoe-agent-utils)
 
 ---
