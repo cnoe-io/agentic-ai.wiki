@@ -20,14 +20,11 @@ Pick the section for **AWS Bedrock**, **Azure OpenAI**, or **OpenAI** and fill i
 
 ```env
 # Common agent configuration
-AGENT_NAME=ArgoCD
+AGENT_NAME=argocd
 
 ARGOCD_TOKEN=
 ARGOCD_API_URL=
 ARGOCD_VERIFY_SSL=true
-
-A2A_HOST=localhost
-A2A_PORT=8000
 
 ########### LLM PROVIDER SELECTION ############
 
@@ -62,58 +59,59 @@ Replace the agent-specific variables at the top; the LLM section is the same for
 #### Atlassian Agent (`atlassian.env`)
 
 ```env
-AGENT_NAME=Atlassian
+AGENT_NAME=atlassian
+
 ATLASSIAN_API_TOKEN=
 ATLASSIAN_EMAIL=
 ATLASSIAN_SITE_URL=
-A2A_HOST=localhost
-A2A_PORT=8000
-# (LLM Provider section as above)
+
+# (Don't forget to add LLM Provider section as above)
 ```
 
 #### Backstage Agent (`backstage.env`)
 
 ```env
-AGENT_NAME=Backstage
+AGENT_NAME=backstage
+
 BACKSTAGE_BASE_URL=
 BACKSTAGE_AUTH_TOKEN=
-A2A_HOST=localhost
-A2A_PORT=8000
-# (LLM Provider section as above)
+
+# (Don't forget to add LLM Provider section as above)
 ```
 
 #### GitHub Agent (`github.env`)
 
 ```env
-AGENT_NAME=GitHub
-GITHUB_TOKEN=
-GITHUB_ORG=
-A2A_HOST=localhost
-A2A_PORT=8000
-# (LLM Provider section as above)
+AGENT_NAME=gitbub
+
+GITHUB_PERSONAL_ACCESS_TOKEN =
+
+# (Don't forget to add LLM Provider section as above)
 ```
 
 #### PagerDuty Agent (`pagerduty.env`)
 
 ```env
-AGENT_NAME=PagerDuty
-PAGERDUTY_API_KEY=
-PAGERDUTY_DEFAULT_USER_EMAIL=
-A2A_HOST=localhost
-A2A_PORT=8000
-# (LLM Provider section as above)
+AGENT_NAME=pagerduty
+
+PAGERDUTY_API_KEY=<your-pagerduty-key>
+PAGERDUTY_API_URL=https://api.pagerduty.com
+
+# (Don't forget to add LLM Provider section as above)
 ```
 
 #### Slack Agent (`slack.env`)
 
 ```env
-AGENT_NAME=Slack
-SLACK_BOT_TOKEN=
-SLACK_APP_TOKEN=
-SLACK_SIGNING_SECRET=
-A2A_HOST=localhost
-A2A_PORT=8000
-# (LLM Provider section as above)
+AGENT_NAME=slack
+
+SLACK_BOT_TOKEN=<your-bot-token>
+SLACK_APP_TOKEN=<your-app-token>
+SLACK_SIGNING_SECRET=<your-signing-secret>
+SLACK_CLIENT_SECRET=<your-client-secret>
+SLACK_TEAM_ID=<your-team-id>
+
+# (Don't forget to add LLM Provider section as above)
 ```
 
 ---
