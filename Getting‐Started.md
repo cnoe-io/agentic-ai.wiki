@@ -20,8 +20,6 @@ Pick the section for **AWS Bedrock**, **Azure OpenAI**, or **OpenAI** and fill i
 
 ```env
 # Common agent configuration
-AGENT_NAME=argocd
-
 ARGOCD_TOKEN=
 ARGOCD_API_URL=
 ARGOCD_VERIFY_SSL=true
@@ -59,8 +57,6 @@ Replace the agent-specific variables at the top; the LLM section is the same for
 #### Atlassian Agent (`atlassian.env`)
 
 ```env
-AGENT_NAME=atlassian
-
 ATLASSIAN_API_TOKEN=
 ATLASSIAN_EMAIL=
 ATLASSIAN_SITE_URL=
@@ -71,8 +67,6 @@ ATLASSIAN_SITE_URL=
 #### Backstage Agent (`backstage.env`)
 
 ```env
-AGENT_NAME=backstage
-
 BACKSTAGE_BASE_URL=
 BACKSTAGE_AUTH_TOKEN=
 
@@ -82,8 +76,6 @@ BACKSTAGE_AUTH_TOKEN=
 #### GitHub Agent (`github.env`)
 
 ```env
-AGENT_NAME=gitbub
-
 GITHUB_PERSONAL_ACCESS_TOKEN =
 
 # (Don't forget to add LLM Provider section as above)
@@ -92,8 +84,6 @@ GITHUB_PERSONAL_ACCESS_TOKEN =
 #### PagerDuty Agent (`pagerduty.env`)
 
 ```env
-AGENT_NAME=pagerduty
-
 PAGERDUTY_API_KEY=<your-pagerduty-key>
 PAGERDUTY_API_URL=https://api.pagerduty.com
 
@@ -103,8 +93,6 @@ PAGERDUTY_API_URL=https://api.pagerduty.com
 #### Slack Agent (`slack.env`)
 
 ```env
-AGENT_NAME=slack
-
 SLACK_BOT_TOKEN=<your-bot-token>
 SLACK_APP_TOKEN=<your-app-token>
 SLACK_SIGNING_SECRET=<your-signing-secret>
