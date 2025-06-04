@@ -34,7 +34,7 @@ Bring AI workflows directly into your **Backstage developer portal**:
 - 🧠 Chat Assistant UX designed for intuitive developer experience
 - 🧩 Dynamic UI elements based on LLM structured output.
 
-[Forked Repo (Pending Community Review) ]: https://github.com/cisco-eti/community-plugins/tree/plugin-agent-forge/workspaces/agent-forge
+[Forked Repo (Pending Community Review) ](https://github.com/cisco-eti/community-plugins/tree/plugin-agent-forge/workspaces/agent-forge)
 
 ---
 
