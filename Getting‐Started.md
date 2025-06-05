@@ -138,7 +138,8 @@ docker pull ghcr.io/cnoe-io/agent-slack:a2a-latest && docker run -p 0.0.0.0:8000
 ```
 
 ---
-### Run the CLI Client
+
+## Run the CLI Client
 
 Use the [agent-chat-cli](https://github.com/cnoe-io/agent-chat-cli) to interact with the agent:
 
@@ -146,7 +147,8 @@ Use the [agent-chat-cli](https://github.com/cnoe-io/agent-chat-cli) to interact 
 uvx https://github.com/cnoe-io/agent-chat-cli.git a2a
 ```
 ---
-### Run the Backstage plugin Client
+
+## Run the Backstage plugin Client
 
 **Note:** Backstage Jarvis Plugin (agent-forge) is currently under view by community-plugins repo. This is a forked repo of the upstream community-plugins. This repo is used for upstream contribution review.
 
