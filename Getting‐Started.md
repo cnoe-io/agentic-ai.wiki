@@ -95,6 +95,7 @@ GITHUB_PERSONAL_ACCESS_TOKEN =
 ```
 docker pull ghcr.io/cnoe-io/agent-github:a2a-latest && docker run -p 0.0.0.0:8000:8000 -it \
   -v $(pwd)/github.env:/app/.env \
+  -v /var/run/docker.sock:/var/run/docker.sock \
   ghcr.io/cnoe-io/agent-github:a2a-latest
 ```
 
