@@ -186,15 +186,21 @@ docker run -p 0.0.0.0:8000:8000 -it \
 Replace the image and env file for other agents.
 
 ---
+### Run the Client
 
+Use the [agent-chat-cli](https://github.com/cnoe-io/agent-chat-cli) to interact with the agent:
+
+```bash
+uvx https://github.com/cnoe-io/agent-chat-cli.git a2a
+```
+---
 **For advanced setup and troubleshooting, see each agent’s README:**
 
-* [[Agent ArgoCD](https://github.com/cnoe-io/agent-argocd)](https://github.com/cnoe-io/agent-argocd)
-* [[Agent Atlassian (Jira/Confluence)](https://github.com/cnoe-io/agent-atlassian)](https://github.com/cnoe-io/agent-atlassian)
-* [[Agent Backstage](https://github.com/cnoe-io/agent-backstage)](https://github.com/cnoe-io/agent-backstage)
-* [[Agent GitHub](https://github.com/cnoe-io/agent-github)](https://github.com/cnoe-io/agent-github)
-* [[Agent PagerDuty](https://github.com/cnoe-io/agent-pagerduty)](https://github.com/cnoe-io/agent-pagerduty)
-* [[Agent Slack](https://github.com/cnoe-io/agent-slack)](https://github.com/cnoe-io/agent-slack)
+* [Agent ArgoCD](https://github.com/cnoe-io/agent-argocd)
+* [Agent Atlassian (Jira/Confluence)](https://github.com/cnoe-io/agent-atlassian)
+* [Agent GitHub](https://github.com/cnoe-io/agent-github)
+* [Agent PagerDuty](https://github.com/cnoe-io/agent-pagerduty)
+* [Agent Slack](https://github.com/cnoe-io/agent-slack)
 
 ---
 
