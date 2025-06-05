@@ -159,7 +159,7 @@ uvx https://github.com/cnoe-io/agent-chat-cli.git a2a
 
 ```
 git clone https://github.com/cisco-eti/community-plugins -b plugin-agent-forge
-cd workspaces/agent-forge
+cd community-plugins/workspaces/agent-forge
 ```
 
 ```
