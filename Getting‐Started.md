@@ -74,6 +74,7 @@ ATLASSIAN_API_URL=
 ```
 
 #### Run Atlassian Agent
+
 ```
 docker pull ghcr.io/cnoe-io/agent-atlassian:a2a-latest && docker run -p 0.0.0.0:8000:8000 -it \
   -v $(pwd)/atlassian.env:/app/.env \
@@ -131,7 +132,8 @@ SLACK_TEAM_ID=<your-team-id>
 ```
 
 #### Run Slack Agent
-``
+
+```
 docker pull ghcr.io/cnoe-io/agent-slack:a2a-latest && docker run -p 0.0.0.0:8000:8000 -it \
   -v $(pwd)/slack.env:/app/.env \
   ghcr.io/cnoe-io/agent-slack:a2a-latest
