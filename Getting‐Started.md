@@ -15,7 +15,7 @@ Pick the section for **AWS Bedrock**, **Azure OpenAI**, or **OpenAI** and fill i
 > [https://github.com/cnoe-io/cnoe-agent-utils](https://github.com/cnoe-io/cnoe-agent-utils)
 
 ---
-
+## ArgoCD Agent
 ### Example `.env` for ArgoCD Agent (Choose ONE LLM Provider section)
 
 ```env
@@ -48,7 +48,13 @@ ARGOCD_VERIFY_SSL=true
 # OPENAI_MODEL_NAME=gpt-4o
 ```
 
+```
+docker pull ghcr.io/cnoe-io/agent-argocd:a2a-latest && docker run -p 0.0.0.0:8000:8000 -it \
+  -v $(pwd)/argocd.env:/app/.env \
+  ghcr.io/cnoe-io/agent-argocd:a2a-latest
+```
 ---
+## Atlassian Agent
 
 ### Sample `.env` files for other agents
 
@@ -64,13 +70,10 @@ ATLASSIAN_API_URL=
 # (Don't forget to add LLM Provider section as above)
 ```
 
-#### Backstage Agent (`backstage.env`)
-
-```env
-BACKSTAGE_BASE_URL=
-BACKSTAGE_AUTH_TOKEN=
-
-# (Don't forget to add LLM Provider section as above)
+```
+docker pull ghcr.io/cnoe-io/agent-atlassian:a2a-latest && docker run -p 0.0.0.0:8000:8000 -it \
+  -v $(pwd)/atlassian.env:/app/.env \
+  ghcr.io/cnoe-io/agent-atlassian:a2a-latest
 ```
 
 #### GitHub Agent (`github.env`)
@@ -81,6 +84,12 @@ GITHUB_PERSONAL_ACCESS_TOKEN =
 # (Don't forget to add LLM Provider section as above)
 ```
 
+``
+docker pull ghcr.io/cnoe-io/agent-github:a2a-latest && docker run -p 0.0.0.0:8000:8000 -it \
+  -v $(pwd)/github.env:/app/.env \
+  ghcr.io/cnoe-io/agent-github:a2a-latest
+```
+
 #### PagerDuty Agent (`pagerduty.env`)
 
 ```env
@@ -88,6 +97,12 @@ PAGERDUTY_API_KEY=<your-pagerduty-key>
 PAGERDUTY_API_URL=https://api.pagerduty.com
 
 # (Don't forget to add LLM Provider section as above)
+```
+
+``
+docker pull ghcr.io/cnoe-io/agent-pagerduty:a2a-latest && docker run -p 0.0.0.0:8000:8000 -it \
+  -v $(pwd)/pagerduty.env:/app/.env \
+  ghcr.io/cnoe-io/agent-pagerduty:a2a-latest
 ```
 
 #### Slack Agent (`slack.env`)
@@ -102,88 +117,11 @@ SLACK_TEAM_ID=<your-team-id>
 # (Don't forget to add LLM Provider section as above)
 ```
 
----
-
-## 2. Docker Compose Configuration
-
-Save this as `docker-compose.yml`:
-
-```yaml
-version: '3.8'
-
-services:
-  agent-argocd:
-    image: ghcr.io/cnoe-io/agent-argocd:a2a-latest
-    ports:
-      - "8001:8000"
-    volumes:
-      - ./argocd.env:/app/.env
-    restart: unless-stopped
-
-  agent-atlassian:
-    image: ghcr.io/cnoe-io/agent-atlassian:a2a-latest
-    ports:
-      - "8002:8000"
-    volumes:
-      - ./atlassian.env:/app/.env
-    restart: unless-stopped
-
-  agent-backstage:
-    image: ghcr.io/cnoe-io/agent-backstage:a2a-latest
-    ports:
-      - "8003:8000"
-    volumes:
-      - ./backstage.env:/app/.env
-    restart: unless-stopped
-
-  agent-github:
-    image: ghcr.io/cnoe-io/agent-github:a2a-latest
-    ports:
-      - "8004:8000"
-    volumes:
-      - ./github.env:/app/.env
-    restart: unless-stopped
-
-  agent-pagerduty:
-    image: ghcr.io/cnoe-io/agent-pagerduty:a2a-latest
-    ports:
-      - "8005:8000"
-    volumes:
-      - ./pagerduty.env:/app/.env
-    restart: unless-stopped
-
-  agent-slack:
-    image: ghcr.io/cnoe-io/agent-slack:a2a-latest
-    ports:
-      - "8006:8000"
-    volumes:
-      - ./slack.env:/app/.env
-    restart: unless-stopped
+``
+docker pull ghcr.io/cnoe-io/agent-slack:a2a-latest && docker run -p 0.0.0.0:8000:8000 -it \
+  -v $(pwd)/slack.env:/app/.env \
+  ghcr.io/cnoe-io/agent-slack:a2a-latest
 ```
-
----
-
-## 3. Start All Agents
-
-```bash
-docker-compose up -d
-```
-
-Each agent will be available on its respective port.
-
----
-
-## 4. Single Agent Quickstart
-
-You can also run any agent individually. For example:
-
-```bash
-docker run -p 0.0.0.0:8000:8000 -it \
-  -v $(pwd)/argocd.env:/app/.env \
-  ghcr.io/cnoe-io/agent-argocd:a2a-latest
-```
-
-Replace the image and env file for other agents.
 
 ---
 ### Run the CLI Client
