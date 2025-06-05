@@ -186,13 +186,30 @@ docker run -p 0.0.0.0:8000:8000 -it \
 Replace the image and env file for other agents.
 
 ---
-### Run the Client
+### Run the CLI Client
 
 Use the [agent-chat-cli](https://github.com/cnoe-io/agent-chat-cli) to interact with the agent:
 
 ```bash
 uvx https://github.com/cnoe-io/agent-chat-cli.git a2a
 ```
+---
+### Run the Backstage plugin Client
+
+**Note:** Backstage Jarvis Plugin (agent-forge) is currently under view by community-plugins repo. This is a forked repo of the upstream community-plugins. This repo is used for upstream contribution review.
+
+- [Backstage Agent Forge Plugin](https://github.com/cisco-eti/community-plugins/tree/plugin-agent-forge/workspaces/agent-forge) 
+
+```
+git clone https://github.com/cisco-eti/community-plugins -b plugin-agent-forge
+cd workspaces/agent-forge
+```
+
+```
+yarn install
+yarn start
+```
+
 ---
 **For advanced setup and troubleshooting, see each agent’s README:**
 
