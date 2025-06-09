@@ -158,7 +158,7 @@ uvx https://github.com/cnoe-io/agent-chat-cli.git a2a
 - [Backstage Agent Forge Plugin](https://github.com/cisco-eti/community-plugins/tree/plugin-agent-forge/workspaces/agent-forge) 
 
 ```
-git clone https://github.com/cisco-eti/community-plugins -b plugin-agent-forge
+git clone https://github.com/cnoe-io/community-plugins -b plugin-agent-forge
 cd community-plugins/workspaces/agent-forge
 ```
 
