@@ -118,7 +118,7 @@ PAGERDUTY_API_URL=https://api.pagerduty.com
 #### Run PagerDuty Agent
 ```
 docker pull ghcr.io/cnoe-io/agent-pagerduty:a2a-stable && docker run -p 0.0.0.0:8000:8000 -it \
-  -v $(pwd)/pagerduty.env:/app/.env \
+  -v $(pwd)/.env.pagerduty:/app/.env \
   ghcr.io/cnoe-io/agent-pagerduty:a2a-stable
 ```
 
