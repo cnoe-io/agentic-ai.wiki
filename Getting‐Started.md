@@ -54,7 +54,7 @@ ARGOCD_VERIFY_SSL=true
 ```
 docker pull ghcr.io/cnoe-io/agent-argocd:a2a-latest && docker run -p 0.0.0.0:8000:8000 -it \
   -v $(pwd)/argocd.env:/app/.env \
-  ghcr.io/cnoe-io/agent-argocd:a2a-latest
+  ghcr.io/cnoe-io/agent-argocd:a2a-stable
 ```
 ---
 ## Atlassian Agent
