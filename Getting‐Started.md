@@ -146,9 +146,19 @@ docker pull ghcr.io/cnoe-io/agent-slack:a2a-latest && docker run -p 0.0.0.0:8000
 
 Use the [agent-chat-cli](https://github.com/cnoe-io/agent-chat-cli) to interact with the agent:
 
+### Running with Docker
+
 ```bash
-uvx https://github.com/cnoe-io/agent-chat-cli.git a2a
+# Use --network=host to connect to A2A agent on host network
+docker run -it --network=host ghcr.io/cnoe-io/agent-chat-cli:stable
 ```
+
+### Running with UVX
+
+```bash
+uvx https://github.com/cnoe-io/agent-chat-cli.git <a2a|mcp>
+```
+
 ---
 
 ## Run the Backstage plugin Client
