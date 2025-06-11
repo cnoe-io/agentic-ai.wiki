@@ -17,7 +17,9 @@ Pick the section for **AWS Bedrock**, **Azure OpenAI**, or **OpenAI** and fill i
 ---
 ## ArgoCD Agent
 
-### Example `.env` for ArgoCD Agent (Choose ONE LLM Provider section)
+### Setup `.env.argocd` 
+
+> **Note:** Choose one LLM Provider below
 
 ```env
 # Common agent configuration
@@ -49,78 +51,82 @@ ARGOCD_VERIFY_SSL=true
 # OPENAI_MODEL_NAME=gpt-4o
 ```
 
-#### Run ArgoCD Agent
+### Run ArgoCD Agent
 
 ```
-docker pull ghcr.io/cnoe-io/agent-argocd:a2a-latest && docker run -p 0.0.0.0:8000:8000 -it \
-  -v $(pwd)/argocd.env:/app/.env \
+docker pull ghcr.io/cnoe-io/agent-argocd:a2a-stable && docker run -p 0.0.0.0:8000:8000 -it \
+  -v $(pwd)/.env.argocd:/app/.env \
   ghcr.io/cnoe-io/agent-argocd:a2a-stable
 ```
+
 ---
+
 ## Atlassian Agent
 
-### Sample `.env` files for other agents
+### Setup `.env.atlassian`
 
-Replace the agent-specific variables at the top; the LLM section is the same for all agents.
-
-#### Setup atlassian.env
+> **Note:** Update agent-specific variables; the LLM section is the same for all agents.
 
 ```env
 ATLASSIAN_TOKEN =
 ATLASSIAN_EMAIL=
 ATLASSIAN_API_URL=
 
-# (Don't forget to add LLM Provider section as above)
 ```
 
-#### Run Atlassian Agent
+### Run Atlassian Agent
 
 ```
-docker pull ghcr.io/cnoe-io/agent-atlassian:a2a-latest && docker run -p 0.0.0.0:8000:8000 -it \
-  -v $(pwd)/atlassian.env:/app/.env \
-  ghcr.io/cnoe-io/agent-atlassian:a2a-latest
+docker pull ghcr.io/cnoe-io/agent-atlassian:a2a-stable && docker run -p 0.0.0.0:8000:8000 -it \
+  -v $(pwd)/.env.atlassian:/app/.env \
+  ghcr.io/cnoe-io/agent-atlassian:a2a-stable
 ```
 ---
+
 ## Github Agent
 
-#### Setup github.env
+#### Setup `.env.github`
+
+> **Note:** Update agent-specific variables; the LLM section is the same for all agents.
 
 ```env
-GITHUB_PERSONAL_ACCESS_TOKEN =
-
-# (Don't forget to add LLM Provider section as above)
+GITHUB_PERSONAL_ACCESS_TOKEN=
 ```
 
 #### Run GitHub Agent
+
 ```
-docker pull ghcr.io/cnoe-io/agent-github:a2a-latest && docker run -p 0.0.0.0:8000:8000 -it \
-  -v $(pwd)/github.env:/app/.env \
+docker pull ghcr.io/cnoe-io/agent-github:a2a-stable && docker run -p 0.0.0.0:8000:8000 -it \
+  -v $(pwd)/.env.github:/app/.env \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  ghcr.io/cnoe-io/agent-github:a2a-latest
+  ghcr.io/cnoe-io/agent-github:a2a-stable
 ```
 
 ---
 
 ## PagerDuty Agent
 
-#### Setup pagerduty.env
+### Setup `.env.pagerduty`
+
+> **Note:** Update agent-specific variables; the LLM section is the same for all agents.
+
 ```env
 PAGERDUTY_API_KEY=<your-pagerduty-key>
 PAGERDUTY_API_URL=https://api.pagerduty.com
-
-# (Don't forget to add LLM Provider section as above)
 ```
 
 #### Run PagerDuty Agent
 ```
-docker pull ghcr.io/cnoe-io/agent-pagerduty:a2a-latest && docker run -p 0.0.0.0:8000:8000 -it \
+docker pull ghcr.io/cnoe-io/agent-pagerduty:a2a-stable && docker run -p 0.0.0.0:8000:8000 -it \
   -v $(pwd)/pagerduty.env:/app/.env \
-  ghcr.io/cnoe-io/agent-pagerduty:a2a-latest
+  ghcr.io/cnoe-io/agent-pagerduty:a2a-stable
 ```
 
 ## Slack Agent
 
-#### Setup slack.env
+### Setup `.env.slack`
+
+> **Note:** Update agent-specific variables; the LLM section is the same for all agents.
 
 ```env
 SLACK_BOT_TOKEN=<your-bot-token>
@@ -128,16 +134,14 @@ SLACK_APP_TOKEN=<your-app-token>
 SLACK_SIGNING_SECRET=<your-signing-secret>
 SLACK_CLIENT_SECRET=<your-client-secret>
 SLACK_TEAM_ID=<your-team-id>
-
-# (Don't forget to add LLM Provider section as above)
 ```
 
-#### Run Slack Agent
+### Run Slack Agent
 
 ```
-docker pull ghcr.io/cnoe-io/agent-slack:a2a-latest && docker run -p 0.0.0.0:8000:8000 -it \
-  -v $(pwd)/slack.env:/app/.env \
-  ghcr.io/cnoe-io/agent-slack:a2a-latest
+docker pull ghcr.io/cnoe-io/agent-slack:a2a-stable && docker run -p 0.0.0.0:8000:8000 -it \
+  -v $(pwd)/.env.slack:/app/.env \
+  ghcr.io/cnoe-io/agent-slack:a2a-stable
 ```
 
 ---
