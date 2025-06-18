@@ -55,12 +55,14 @@ uvx https://github.com/cnoe-io/agent-chat-cli.git <a2a|mcp>
 
 ## 🧩 Run the Backstage Plugin Client
 
-> 🔧 The Backstage Jarvis Plugin (`agent-forge`) is currently under review in the community-plugins repository.
+> 🔧 The Backstage Jarvis Plugin (`agent-forge`) is published to backstage/community-plugins repository.
+> Note: The `docker compose up` setup will bring-up the containerized plugin `docker run -p 3000:3000 ghcr.io/cnoe-io/backstage-plugin-agent-forge:latest`. 
+> The instructions below are helpful for local development
 
-* [[Agent Forge Plugin on GitHub](https://github.com/cisco-eti/community-plugins/tree/plugin-agent-forge/workspaces/agent-forge)](https://github.com/cisco-eti/community-plugins/tree/plugin-agent-forge/workspaces/agent-forge)
+* [[Agent Forge Plugin on GitHub](https://github.com/backstage/community-plugins/tree/main/workspaces/agent-forge)
 
 ```bash
-git clone https://github.com/cnoe-io/community-plugins -b plugin-agent-forge
+git clone https://github.com/backstage/community-plugins
 cd community-plugins/workspaces/agent-forge
 ```
 
@@ -77,7 +79,7 @@ Each sub-agent runs independently and requires a `.env` file that includes both 
 
 ---
 
-## 🤖 LLM Provider Configuration
+### 🤖 ⚙️ LLM Provider Configuration
 
 Each agent supports one of the following LLM providers. Choose one and uncomment it in your `.env` file:
 
@@ -111,9 +113,9 @@ Each agent supports one of the following LLM providers. Choose one and uncomment
 
 ---
 
-## 🔁 ArgoCD Agent
+### 🔁 ArgoCD Agent
 
-### `.env` Configuration
+#### ⚙️ `.env` Configuration
 
 ```env
 # === ArgoCD Agent Configuration ===
@@ -124,7 +126,7 @@ ARGOCD_VERIFY_SSL=true
 
 Combine this with the **LLM Provider Configuration** above in a single `.env` file.
 
-### ▶️ Run the ArgoCD Agent
+#### ▶️ Run the ArgoCD Agent
 
 ```bash
 docker pull ghcr.io/cnoe-io/agent-argocd:a2a-stable
@@ -135,9 +137,9 @@ docker run -p 8000:8000 -it \
 
 ---
 
-## 🧾 Atlassian Agent
+### 🧾 Atlassian Agent
 
-### `.env` Configuration
+#### ⚙️ `.env` Configuration
 
 ```env
 # === Atlassian Agent Configuration ===
@@ -148,7 +150,7 @@ ATLASSIAN_API_URL=
 
 Include the **LLM Provider Configuration** as well.
 
-### ▶️ Run the Atlassian Agent
+#### ▶️ Run the Atlassian Agent
 
 ```bash
 docker pull ghcr.io/cnoe-io/agent-atlassian:a2a-stable
@@ -159,9 +161,9 @@ docker run -p 8000:8000 -it \
 
 ---
 
-## 🧑‍💻 GitHub Agent
+### 🧑‍💻 GitHub Agent
 
-### `.env` Configuration
+#### ⚙️ `.env` Configuration
 
 ```env
 # === GitHub Agent Configuration ===
@@ -170,7 +172,7 @@ GITHUB_PERSONAL_ACCESS_TOKEN=
 
 Include the **LLM Provider Configuration** in the same `.env`.
 
-### ▶️ Run the GitHub Agent
+#### ▶️ Run the GitHub Agent
 
 ```bash
 docker pull ghcr.io/cnoe-io/agent-github:a2a-stable
@@ -182,9 +184,9 @@ docker run -p 8000:8000 -it \
 
 ---
 
-## 🚨 PagerDuty Agent
+### 🚨 PagerDuty Agent
 
-### `.env` Configuration
+#### ⚙️ `.env` Configuration
 
 ```env
 # === PagerDuty Agent Configuration ===
@@ -207,7 +209,7 @@ docker run -p 8000:8000 -it \
 
 ## 💬 Slack Agent
 
-### `.env` Configuration
+### ⚙️ `.env` Configuration
 
 ```env
 # === Slack Agent Configuration ===
