@@ -1,35 +1,76 @@
 # 🚀 Getting Started with CNOE OSS Agents
 
 You can run any CNOE OSS Agent with a single `docker run` command, or use the `docker-compose.yml` below to launch multiple agents at once.
-Each agent needs its own `.env` file with the required configuration.
+Each agent requires its own `.env` file with the necessary configuration.
 
 ---
 
-## 1. Prepare Your Environment Files
+## 🧠 Run AI Platform Engineer
 
-**For each agent, create a corresponding `.env` file.**
-Sample `.env` templates for all three major LLM providers are shown below.
-Pick the section for **AWS Bedrock**, **Azure OpenAI**, or **OpenAI** and fill in your credentials.
+1. **Clone the repository**
 
-> 💡 **For a detailed and up-to-date list of additional LLM providers and their config options, check:**
+   ```bash
+   git clone https://github.com/your-org/ai-platform-engineering.git
+   cd ai-platform-engineering
+   ```
+
+2. **Configure environment variables**
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Update `.env` with your configuration.
+
+---
+
+## 🏁 Launch the System
+
+1. **Start with Docker Compose**
+
+   ```bash
+   docker-compose up
+   ```
+
+2. **Connect to the A2A agent (host network)**
+
+   ```bash
+   docker run -it --network=host ghcr.io/cnoe-io/agent-chat-cli:stable
+   ```
+
+   *Or, clone and run the chat client manually:*
+
+   ```bash
+   uvx https://github.com/cnoe-io/agent-chat-cli.git <a2a|mcp>
+   ```
+
+---
+
+## ⚙️ Start Individual Agents
+
+### 1. Prepare Your Environment Files
+
+Each agent requires a separate `.env` file.
+Below are sample templates for AWS Bedrock, Azure OpenAI, and OpenAI. Pick the provider relevant to your setup.
+
+> 💡 **For a detailed and updated list of supported LLM providers and configuration options, visit:**
 > [https://github.com/cnoe-io/cnoe-agent-utils](https://github.com/cnoe-io/cnoe-agent-utils)
 
 ---
-## ArgoCD Agent
 
-### Setup `.env.argocd` 
+## 🔁 ArgoCD Agent
 
-> **Note:** Choose one LLM Provider below
+### Set up `.env.argocd`
 
 ```env
-# Common agent configuration
+# Common configuration
 ARGOCD_TOKEN=
 ARGOCD_API_URL=
 ARGOCD_VERIFY_SSL=true
 
 ########### LLM PROVIDER SELECTION ############
 
-# --- Use AWS Bedrock ---
+# --- AWS Bedrock ---
 # LLM_PROVIDER=aws-bedrock
 # AWS_ACCESS_KEY_ID=
 # AWS_SECRET_ACCESS_KEY=
@@ -37,66 +78,65 @@ ARGOCD_VERIFY_SSL=true
 # AWS_BEDROCK_MODEL_ID="us.amazon.nova-pro-v1:0"
 # AWS_BEDROCK_PROVIDER="amazon"
 
-# --- OR Use Azure OpenAI ---
+# --- Azure OpenAI ---
 # LLM_PROVIDER=azure-openai
 # AZURE_OPENAI_API_KEY=
 # AZURE_OPENAI_ENDPOINT=
 # AZURE_OPENAI_DEPLOYMENT=
 # AZURE_OPENAI_API_VERSION=
 
-# --- OR Use OpenAI ---
+# --- OpenAI ---
 # LLM_PROVIDER=openai
 # OPENAI_API_KEY=
 # OPENAI_ENDPOINT=https://api.openai.com/v1
 # OPENAI_MODEL_NAME=gpt-4o
 ```
 
-### Run ArgoCD Agent
+### Run the ArgoCD Agent
 
-```
-docker pull ghcr.io/cnoe-io/agent-argocd:a2a-stable && docker run -p 0.0.0.0:8000:8000 -it \
+```bash
+docker pull ghcr.io/cnoe-io/agent-argocd:a2a-stable
+docker run -p 8000:8000 -it \
   -v $(pwd)/.env.argocd:/app/.env \
   ghcr.io/cnoe-io/agent-argocd:a2a-stable
 ```
 
 ---
 
-## Atlassian Agent
+## 🧾 Atlassian Agent
 
-### Setup `.env.atlassian`
-
-> **Note:** Update agent-specific variables; the LLM section is the same for all agents.
+### Set up `.env.atlassian`
 
 ```env
-ATLASSIAN_TOKEN =
+ATLASSIAN_TOKEN=
 ATLASSIAN_EMAIL=
 ATLASSIAN_API_URL=
-
 ```
 
-### Run Atlassian Agent
+### Run the Atlassian Agent
 
-```
-docker pull ghcr.io/cnoe-io/agent-atlassian:a2a-stable && docker run -p 0.0.0.0:8000:8000 -it \
+```bash
+docker pull ghcr.io/cnoe-io/agent-atlassian:a2a-stable
+docker run -p 8000:8000 -it \
   -v $(pwd)/.env.atlassian:/app/.env \
   ghcr.io/cnoe-io/agent-atlassian:a2a-stable
 ```
+
 ---
 
-## Github Agent
+## 🧑‍💻 GitHub Agent
 
-#### Setup `.env.github`
-
-> **Note:** Update agent-specific variables; the LLM section is the same for all agents.
+### Set up `.env.github`
 
 ```env
 GITHUB_PERSONAL_ACCESS_TOKEN=
 ```
 
-#### Run GitHub Agent
+### Run the GitHub Agent
 
-```
-docker pull ghcr.io/cnoe-io/agent-github:a2a-stable && docker run -p 0.0.0.0:8000:8000 -it \
+```bash
+docker pull ghcr.io/cnoe-io/agent-github:a2a-stable
+docker run -p 8000:8000 -it \
   -v $(pwd)/.env.github:/app/.env \
   -v /var/run/docker.sock:/var/run/docker.sock \
   ghcr.io/cnoe-io/agent-github:a2a-stable
@@ -104,29 +144,29 @@ docker pull ghcr.io/cnoe-io/agent-github:a2a-stable && docker run -p 0.0.0.0:800
 
 ---
 
-## PagerDuty Agent
+## 🚨 PagerDuty Agent
 
-### Setup `.env.pagerduty`
-
-> **Note:** Update agent-specific variables; the LLM section is the same for all agents.
+### Set up `.env.pagerduty`
 
 ```env
 PAGERDUTY_API_KEY=<your-pagerduty-key>
 PAGERDUTY_API_URL=https://api.pagerduty.com
 ```
 
-#### Run PagerDuty Agent
-```
-docker pull ghcr.io/cnoe-io/agent-pagerduty:a2a-stable && docker run -p 0.0.0.0:8000:8000 -it \
+### Run the PagerDuty Agent
+
+```bash
+docker pull ghcr.io/cnoe-io/agent-pagerduty:a2a-stable
+docker run -p 8000:8000 -it \
   -v $(pwd)/.env.pagerduty:/app/.env \
   ghcr.io/cnoe-io/agent-pagerduty:a2a-stable
 ```
 
-## Slack Agent
+---
 
-### Setup `.env.slack`
+## 💬 Slack Agent
 
-> **Note:** Update agent-specific variables; the LLM section is the same for all agents.
+### Set up `.env.slack`
 
 ```env
 SLACK_BOT_TOKEN=<your-bot-token>
@@ -136,28 +176,28 @@ SLACK_CLIENT_SECRET=<your-client-secret>
 SLACK_TEAM_ID=<your-team-id>
 ```
 
-### Run Slack Agent
+### Run the Slack Agent
 
-```
-docker pull ghcr.io/cnoe-io/agent-slack:a2a-stable && docker run -p 0.0.0.0:8000:8000 -it \
+```bash
+docker pull ghcr.io/cnoe-io/agent-slack:a2a-stable
+docker run -p 8000:8000 -it \
   -v $(pwd)/.env.slack:/app/.env \
   ghcr.io/cnoe-io/agent-slack:a2a-stable
 ```
 
 ---
 
-## Run the CLI Client
+## 💻 Run the CLI Client
 
-Use the [agent-chat-cli](https://github.com/cnoe-io/agent-chat-cli) to interact with the agent:
+Use the [[agent-chat-cli](https://github.com/cnoe-io/agent-chat-cli)](https://github.com/cnoe-io/agent-chat-cli) to interact with running agents:
 
-### Running with Docker
+### Using Docker
 
 ```bash
-# Use --network=host to connect to A2A agent on host network
 docker run -it --network=host ghcr.io/cnoe-io/agent-chat-cli:stable
 ```
 
-### Running with UVX
+### Using UVX
 
 ```bash
 uvx https://github.com/cnoe-io/agent-chat-cli.git <a2a|mcp>
@@ -165,34 +205,36 @@ uvx https://github.com/cnoe-io/agent-chat-cli.git <a2a|mcp>
 
 ---
 
-## Run the Backstage plugin Client
+## 🧩 Run the Backstage Plugin Client
 
-**Note:** Backstage Jarvis Plugin (agent-forge) is currently under view by community-plugins repo. This is a forked repo of the upstream community-plugins. This repo is used for upstream contribution review.
+> 🔧 The Backstage Jarvis Plugin (agent-forge) is under review in the community-plugins repository.
+> This is a fork used for upstream contribution.
 
-- [Backstage Agent Forge Plugin](https://github.com/cisco-eti/community-plugins/tree/plugin-agent-forge/workspaces/agent-forge) 
+* [[Agent Forge Plugin on GitHub](https://github.com/cisco-eti/community-plugins/tree/plugin-agent-forge/workspaces/agent-forge)](https://github.com/cisco-eti/community-plugins/tree/plugin-agent-forge/workspaces/agent-forge)
 
-```
+```bash
 git clone https://github.com/cnoe-io/community-plugins -b plugin-agent-forge
 cd community-plugins/workspaces/agent-forge
 ```
 
-```
+```bash
 yarn install
 yarn start
 ```
 
 ---
-**For advanced setup and troubleshooting, see each agent’s README:**
 
-* [Agent ArgoCD](https://github.com/cnoe-io/agent-argocd)
-* [Agent Atlassian (Jira/Confluence)](https://github.com/cnoe-io/agent-atlassian)
-* [Agent GitHub](https://github.com/cnoe-io/agent-github)
-* [Agent PagerDuty](https://github.com/cnoe-io/agent-pagerduty)
-* [Agent Slack](https://github.com/cnoe-io/agent-slack)
+## 📘 Per-Agent Documentation
+
+Refer to each agent’s README for advanced setup and troubleshooting:
+
+* [[Agent ArgoCD](https://github.com/cnoe-io/agent-argocd)](https://github.com/cnoe-io/agent-argocd)
+* [[Agent Atlassian (Jira/Confluence)](https://github.com/cnoe-io/agent-atlassian)](https://github.com/cnoe-io/agent-atlassian)
+* [[Agent GitHub](https://github.com/cnoe-io/agent-github)](https://github.com/cnoe-io/agent-github)
+* [[Agent PagerDuty](https://github.com/cnoe-io/agent-pagerduty)](https://github.com/cnoe-io/agent-pagerduty)
+* [[Agent Slack](https://github.com/cnoe-io/agent-slack)](https://github.com/cnoe-io/agent-slack)
 
 ---
 
-> 💡 **Find the latest provider support matrix and environment variable examples at:**
+> 💡 **Latest provider matrix and environment variable samples available at:**
 > [https://github.com/cnoe-io/cnoe-agent-utils](https://github.com/cnoe-io/cnoe-agent-utils)
-
----
