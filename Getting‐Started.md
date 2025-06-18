@@ -59,7 +59,7 @@ uvx https://github.com/cnoe-io/agent-chat-cli.git <a2a|mcp>
 > Note: The `docker compose up` setup will bring-up the containerized plugin `docker run -p 3000:3000 ghcr.io/cnoe-io/backstage-plugin-agent-forge:latest`. 
 > The instructions below are helpful for local development
 
-* [[Agent Forge Plugin on GitHub](https://github.com/backstage/community-plugins/tree/main/workspaces/agent-forge)
+* [Agent Forge Plugin on GitHub](https://github.com/backstage/community-plugins/tree/main/workspaces/agent-forge)
 
 ```bash
 git clone https://github.com/backstage/community-plugins
@@ -237,8 +237,8 @@ docker run -p 8000:8000 -it \
 
 Refer to each agent’s README for advanced usage and troubleshooting:
 
-* [[Agent ArgoCD](https://github.com/cnoe-io/agent-argocd)](https://github.com/cnoe-io/agent-argocd)
-* [[Agent Atlassian (Jira/Confluence)](https://github.com/cnoe-io/agent-atlassian)](https://github.com/cnoe-io/agent-atlassian)
-* [[Agent GitHub](https://github.com/cnoe-io/agent-github)](https://github.com/cnoe-io/agent-github)
-* [[Agent PagerDuty](https://github.com/cnoe-io/agent-pagerduty)](https://github.com/cnoe-io/agent-pagerduty)
-* [[Agent Slack](https://github.com/cnoe-io/agent-slack)](https://github.com/cnoe-io/agent-slack)
+* [Agent ArgoCD](https://github.com/cnoe-io/agent-argocd)
+* [Agent Atlassian (Jira/Confluence)](https://github.com/cnoe-io/agent-atlassian)
+* [Agent GitHub](https://github.com/cnoe-io/agent-github)
+* [Agent PagerDuty](https://github.com/cnoe-io/agent-pagerduty)
+* [Agent Slack](https://github.com/cnoe-io/agent-slack)
