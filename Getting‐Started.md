@@ -37,7 +37,7 @@ Each agent requires necessary configuration in `.env` file.
 
 ## 💻 Run the CLI Client (Connect to A2A Agent)
 
-Use the [[agent-chat-cli](https://github.com/cnoe-io/agent-chat-cli)](https://github.com/cnoe-io/agent-chat-cli) to interact with running agents:
+Use the [agent-chat-cli](https://github.com/cnoe-io/agent-chat-cli) to interact with running agents:
 
 ### Using Docker (Host Network)
 
