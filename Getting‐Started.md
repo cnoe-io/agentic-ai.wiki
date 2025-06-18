@@ -1,7 +1,8 @@
 # 🚀 Getting Started with CNOE OSS Agents
 
-You can run any CNOE OSS Agent with a single `docker run` command, or use the `docker-compose.yml` below to launch multiple agents at once.
-Each agent requires its own `.env` file with the necessary configuration.
+You can run any CNOE OSS AI Platform Engineer with a single `docker run` command or use the provided `docker-compose.yml` to launch multiple agents at once.
+
+Each agent requires necessary configuration in `.env` file.
 
 ---
 
@@ -32,43 +33,56 @@ Each agent requires its own `.env` file with the necessary configuration.
    docker-compose up
    ```
 
-2. **Connect to the A2A agent (host network)**
+---
 
-   ```bash
-   docker run -it --network=host ghcr.io/cnoe-io/agent-chat-cli:stable
-   ```
+## 💻 Run the CLI Client (Connect to A2A Agent)
 
-   *Or, clone and run the chat client manually:*
+Use the [[agent-chat-cli](https://github.com/cnoe-io/agent-chat-cli)](https://github.com/cnoe-io/agent-chat-cli) to interact with running agents:
 
-   ```bash
-   uvx https://github.com/cnoe-io/agent-chat-cli.git <a2a|mcp>
-   ```
+### Using Docker (Host Network)
+
+```bash
+docker run -it --network=host ghcr.io/cnoe-io/agent-chat-cli:stable
+```
+
+### Using UVX (Clone and Run Locally)
+
+```bash
+uvx https://github.com/cnoe-io/agent-chat-cli.git <a2a|mcp>
+```
 
 ---
 
-## ⚙️ Start Individual Agents
+## 🧩 Run the Backstage Plugin Client
 
-### 1. Prepare Your Environment Files
+> 🔧 The Backstage Jarvis Plugin (`agent-forge`) is currently under review in the community-plugins repository.
 
-Each agent requires a separate `.env` file.
-Below are sample templates for AWS Bedrock, Azure OpenAI, and OpenAI. Pick the provider relevant to your setup.
+* [[Agent Forge Plugin on GitHub](https://github.com/cisco-eti/community-plugins/tree/plugin-agent-forge/workspaces/agent-forge)](https://github.com/cisco-eti/community-plugins/tree/plugin-agent-forge/workspaces/agent-forge)
 
-> 💡 **For a detailed and updated list of supported LLM providers and configuration options, visit:**
-> [https://github.com/cnoe-io/cnoe-agent-utils](https://github.com/cnoe-io/cnoe-agent-utils)
+```bash
+git clone https://github.com/cnoe-io/community-plugins -b plugin-agent-forge
+cd community-plugins/workspaces/agent-forge
+```
+
+```bash
+yarn install
+yarn start
+```
 
 ---
 
-## 🔁 ArgoCD Agent
+## 🧱 Run Individual Sub-Agents
 
-### Set up `.env.argocd`
+Each sub-agent runs independently and requires a `.env` file that includes both agent-specific configuration and LLM provider settings.
+
+---
+
+## 🤖 LLM Provider Configuration
+
+Each agent supports one of the following LLM providers. Choose one and uncomment it in your `.env` file:
 
 ```env
-# Common configuration
-ARGOCD_TOKEN=
-ARGOCD_API_URL=
-ARGOCD_VERIFY_SSL=true
-
-########### LLM PROVIDER SELECTION ############
+########### LLM PROVIDER CONFIGURATION ###########
 
 # --- AWS Bedrock ---
 # LLM_PROVIDER=aws-bedrock
@@ -92,12 +106,30 @@ ARGOCD_VERIFY_SSL=true
 # OPENAI_MODEL_NAME=gpt-4o
 ```
 
-### Run the ArgoCD Agent
+> 💡 For the latest supported providers and `.env` examples, see:
+> [https://github.com/cnoe-io/cnoe-agent-utils](https://github.com/cnoe-io/cnoe-agent-utils)
+
+---
+
+## 🔁 ArgoCD Agent
+
+### `.env` Configuration
+
+```env
+# === ArgoCD Agent Configuration ===
+ARGOCD_TOKEN=
+ARGOCD_API_URL=
+ARGOCD_VERIFY_SSL=true
+```
+
+Combine this with the **LLM Provider Configuration** above in a single `.env` file.
+
+### ▶️ Run the ArgoCD Agent
 
 ```bash
 docker pull ghcr.io/cnoe-io/agent-argocd:a2a-stable
 docker run -p 8000:8000 -it \
-  -v $(pwd)/.env.argocd:/app/.env \
+  -v $(pwd)/.env:/app/.env \
   ghcr.io/cnoe-io/agent-argocd:a2a-stable
 ```
 
@@ -105,20 +137,23 @@ docker run -p 8000:8000 -it \
 
 ## 🧾 Atlassian Agent
 
-### Set up `.env.atlassian`
+### `.env` Configuration
 
 ```env
+# === Atlassian Agent Configuration ===
 ATLASSIAN_TOKEN=
 ATLASSIAN_EMAIL=
 ATLASSIAN_API_URL=
 ```
 
-### Run the Atlassian Agent
+Include the **LLM Provider Configuration** as well.
+
+### ▶️ Run the Atlassian Agent
 
 ```bash
 docker pull ghcr.io/cnoe-io/agent-atlassian:a2a-stable
 docker run -p 8000:8000 -it \
-  -v $(pwd)/.env.atlassian:/app/.env \
+  -v $(pwd)/.env:/app/.env \
   ghcr.io/cnoe-io/agent-atlassian:a2a-stable
 ```
 
@@ -126,18 +161,21 @@ docker run -p 8000:8000 -it \
 
 ## 🧑‍💻 GitHub Agent
 
-### Set up `.env.github`
+### `.env` Configuration
 
 ```env
+# === GitHub Agent Configuration ===
 GITHUB_PERSONAL_ACCESS_TOKEN=
 ```
 
-### Run the GitHub Agent
+Include the **LLM Provider Configuration** in the same `.env`.
+
+### ▶️ Run the GitHub Agent
 
 ```bash
 docker pull ghcr.io/cnoe-io/agent-github:a2a-stable
 docker run -p 8000:8000 -it \
-  -v $(pwd)/.env.github:/app/.env \
+  -v $(pwd)/.env:/app/.env \
   -v /var/run/docker.sock:/var/run/docker.sock \
   ghcr.io/cnoe-io/agent-github:a2a-stable
 ```
@@ -146,19 +184,22 @@ docker run -p 8000:8000 -it \
 
 ## 🚨 PagerDuty Agent
 
-### Set up `.env.pagerduty`
+### `.env` Configuration
 
 ```env
-PAGERDUTY_API_KEY=<your-pagerduty-key>
+# === PagerDuty Agent Configuration ===
+PAGERDUTY_API_KEY=
 PAGERDUTY_API_URL=https://api.pagerduty.com
 ```
 
-### Run the PagerDuty Agent
+Add the LLM block to the same `.env` file.
+
+### ▶️ Run the PagerDuty Agent
 
 ```bash
 docker pull ghcr.io/cnoe-io/agent-pagerduty:a2a-stable
 docker run -p 8000:8000 -it \
-  -v $(pwd)/.env.pagerduty:/app/.env \
+  -v $(pwd)/.env:/app/.env \
   ghcr.io/cnoe-io/agent-pagerduty:a2a-stable
 ```
 
@@ -166,75 +207,36 @@ docker run -p 8000:8000 -it \
 
 ## 💬 Slack Agent
 
-### Set up `.env.slack`
+### `.env` Configuration
 
 ```env
-SLACK_BOT_TOKEN=<your-bot-token>
-SLACK_APP_TOKEN=<your-app-token>
-SLACK_SIGNING_SECRET=<your-signing-secret>
-SLACK_CLIENT_SECRET=<your-client-secret>
-SLACK_TEAM_ID=<your-team-id>
+# === Slack Agent Configuration ===
+SLACK_BOT_TOKEN=
+SLACK_APP_TOKEN=
+SLACK_SIGNING_SECRET=
+SLACK_CLIENT_SECRET=
+SLACK_TEAM_ID=
 ```
 
-### Run the Slack Agent
+Don’t forget to include the LLM provider block in your `.env`.
+
+### ▶️ Run the Slack Agent
 
 ```bash
 docker pull ghcr.io/cnoe-io/agent-slack:a2a-stable
 docker run -p 8000:8000 -it \
-  -v $(pwd)/.env.slack:/app/.env \
+  -v $(pwd)/.env:/app/.env \
   ghcr.io/cnoe-io/agent-slack:a2a-stable
-```
-
----
-
-## 💻 Run the CLI Client
-
-Use the [[agent-chat-cli](https://github.com/cnoe-io/agent-chat-cli)](https://github.com/cnoe-io/agent-chat-cli) to interact with running agents:
-
-### Using Docker
-
-```bash
-docker run -it --network=host ghcr.io/cnoe-io/agent-chat-cli:stable
-```
-
-### Using UVX
-
-```bash
-uvx https://github.com/cnoe-io/agent-chat-cli.git <a2a|mcp>
-```
-
----
-
-## 🧩 Run the Backstage Plugin Client
-
-> 🔧 The Backstage Jarvis Plugin (agent-forge) is under review in the community-plugins repository.
-> This is a fork used for upstream contribution.
-
-* [[Agent Forge Plugin on GitHub](https://github.com/cisco-eti/community-plugins/tree/plugin-agent-forge/workspaces/agent-forge)](https://github.com/cisco-eti/community-plugins/tree/plugin-agent-forge/workspaces/agent-forge)
-
-```bash
-git clone https://github.com/cnoe-io/community-plugins -b plugin-agent-forge
-cd community-plugins/workspaces/agent-forge
-```
-
-```bash
-yarn install
-yarn start
 ```
 
 ---
 
 ## 📘 Per-Agent Documentation
 
-Refer to each agent’s README for advanced setup and troubleshooting:
+Refer to each agent’s README for advanced usage and troubleshooting:
 
 * [[Agent ArgoCD](https://github.com/cnoe-io/agent-argocd)](https://github.com/cnoe-io/agent-argocd)
 * [[Agent Atlassian (Jira/Confluence)](https://github.com/cnoe-io/agent-atlassian)](https://github.com/cnoe-io/agent-atlassian)
 * [[Agent GitHub](https://github.com/cnoe-io/agent-github)](https://github.com/cnoe-io/agent-github)
 * [[Agent PagerDuty](https://github.com/cnoe-io/agent-pagerduty)](https://github.com/cnoe-io/agent-pagerduty)
 * [[Agent Slack](https://github.com/cnoe-io/agent-slack)](https://github.com/cnoe-io/agent-slack)
-
----
-
-> 💡 **Latest provider matrix and environment variable samples available at:**
-> [https://github.com/cnoe-io/cnoe-agent-utils](https://github.com/cnoe-io/cnoe-agent-utils)
