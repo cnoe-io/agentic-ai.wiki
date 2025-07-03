@@ -1,4 +1,4 @@
-* [June 26th 2025 - CNOE SIG Agentic AI Community Meeting (Video)](https://drive.google.com/drive/folders/1FgmQxyL2PT7y6g6gtzZn31s6zRomIpKA)
+* [June 26th 2025 - CNOE SIG Agentic AI Community Meeting (Video)](https://www.youtube.com/watch?v=G1JjQ47fbZ8)
     * [Agenda in Google Docs](https://docs.google.com/document/d/1eRr-5nGVUJACKMjrgNBF_Gpk1Y0zzwEcKa7ILqZKNgc/edit?tab=t.crn2v3c8hjck)
     * Demos:
         * GraphRAG
