@@ -1,5 +1,7 @@
+* [July 3rd 2025 - CNOE SIG Agentic AI Community Meeting (Video)](https://youtu.be/YHMZRpNdT94)
+    * [Agenda & Notes in Google Docs](https://docs.google.com/document/d/1eRr-5nGVUJACKMjrgNBF_Gpk1Y0zzwEcKa7ILqZKNgc/edit?tab=t.o6zf2vihsyn)
 * [June 26th 2025 - CNOE SIG Agentic AI Community Meeting (Video)](https://www.youtube.com/watch?v=G1JjQ47fbZ8)
-    * [Agenda in Google Docs](https://docs.google.com/document/d/1eRr-5nGVUJACKMjrgNBF_Gpk1Y0zzwEcKa7ILqZKNgc/edit?tab=t.crn2v3c8hjck)
+    * [Agenda & Notes in Google Docs](https://docs.google.com/document/d/1eRr-5nGVUJACKMjrgNBF_Gpk1Y0zzwEcKa7ILqZKNgc/edit?tab=t.crn2v3c8hjck)
     * Demos:
         * GraphRAG
         * Agent LLM Tracing with Phoenix
