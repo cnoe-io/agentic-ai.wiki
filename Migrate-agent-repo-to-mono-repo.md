@@ -47,7 +47,7 @@ git merge $AGENT_NAME-temp/main --allow-unrelated-histories
 
 ```
 git remote remove $AGENT_NAME-temp
-rm -ri ../agent-$AGENT_NAME-temp   # Now asks for confirmation!
+read -p "Delete ../agent-$AGENT_NAME-temp and all contents? [y/N] " ans && [[ $ans =~ ^[Yy]$ ]] && rm -rf ../agent-$AGENT_NAME-temp
 ```
 
 8. Upload branch and PR
