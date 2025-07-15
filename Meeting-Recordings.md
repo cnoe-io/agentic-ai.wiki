@@ -1,1 +1,1 @@
-[ 👉 Moved here](https://cnoe-io.github.io/ai-platform-engineering/community/meeting-recordings)
+👉 Moved here https://cnoe-io.github.io/ai-platform-engineering/community/meeting-recordings
