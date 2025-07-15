@@ -1,4 +1,4 @@
-# 🚀 CNOE Community AI Platform Engineer: Jarvis v1.0 Release
+# 🚀 CNOE Community AI Platform Engineer: Jarvis Community Announcement
 
 We’re thrilled to announce the **v1.0 release of Jarvis**, the **CNOE Community AI Platform Engineer** — a powerful open-source, multi-agent system purpose-built for real-world **Agentic Platform Engineering** and **GenAI workflows**. 🎉
 
