@@ -1,10 +1,6 @@
-# Welcome to CNOE Agentic AI Wiki
+# Welcome to CNOE Agentic AI
 
-- [Getting Started](https://github.com/cnoe-io/agentic-ai/wiki/Getting%E2%80%90Started)
-- [FAQs](https://github.com/cnoe-io/agentic-ai/wiki/FAQs)
-
-## CNOE Agentic AI Release Notes
-
-- [Release 1.0](https://github.com/cnoe-io/agentic-ai/wiki/Release-1.0)
+- [CNOE AI Platform Engineering Documentation](https://cnoe-io.github.io/ai-platform-engineering/)
+- [Project Community Announcement](https://github.com/cnoe-io/agentic-ai/wiki/Release-1.0)
 
 
