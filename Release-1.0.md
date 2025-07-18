@@ -34,14 +34,14 @@ Bring AI workflows directly into your **Backstage developer portal**:
 - 🧠 Chat Assistant UX designed for intuitive developer experience
 - 🧩 Dynamic UI elements based on LLM structured output.
 
-[Forked Repo (Pending Community Review) ](https://github.com/cisco-eti/community-plugins/tree/plugin-agent-forge/workspaces/agent-forge)
+[Backstage Community Chat Bot Plugin - Agent Forge](https://github.com/backstage/community-plugins/tree/main/workspaces/agent-forge)
 
 ---
 
 ## 🧩 Explore the Repos
 
 ### 🕸️ Multi-Agent System  
-- [**Jarvis Mult-Agent System**](https://github.com/cnoe-io/multi-agent-jarvis)
+- [**AI Platform Engineering Mult-Agent System**](https://github.com/cnoe-io/ai-platform-engineering/tree/main)
 
 ### 🛠️ Domain-Specific Agents  
 - [Agent ArgoCD](https://github.com/cnoe-io/agent-argocd)
